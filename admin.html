@@ -15,6 +15,7 @@
 :root{--cream:#FBF6F0;--paper:#F4EADF;--blush:#F2DCD5;--rose:#B85C6E;--rose-d:#9A4558;--choc:#2A1A16;--choc-2:#4B342C;--muted:#8C756A;--gold:#B8935F;--gold-l:#D6B886;--pista:#6F8A4F;--line:rgba(42,26,22,.1);--white:#fff;
 --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);background:var(--cream);color:var(--choc);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -148,8 +149,8 @@ details.more .in{padding:0 14px 6px}
 .promo input{padding:11px 12px;border-radius:12px;border:1px solid var(--line);outline:none;width:100%}
 .promo button{border-radius:12px;background:var(--paper)}
 /* toast */
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--choc);color:var(--cream);padding:13px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:90;transition:transform .4s var(--ease);max-width:calc(100% - 30px);box-shadow:0 20px 40px -20px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--choc);color:var(--cream);padding:13px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:90;transition:transform .4s var(--ease),visibility .4s;max-width:calc(100% - 30px);box-shadow:0 20px 40px -20px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 .toast.err{background:#8a2c2c}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
