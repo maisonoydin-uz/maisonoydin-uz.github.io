@@ -4,6 +4,12 @@
   const CFG = window.SHOP_CONFIG, CAT = window.CATALOG, I18N = window.I18N;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  { // yetkazish chegarasi matnlarda admin paneldagi qiymatga mos bo'lsin
+    const ff = String(CAT.delivery.freeFrom).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    const fix = o => { for (const k in o) { if (typeof o[k] === "string") o[k] = o[k].replace(/300 000/g, ff); else if (o[k] && typeof o[k] === "object") fix(o[k]); } };
+    if (ff !== "300 000") fix(I18N);
+  }
+  CAT.products = CAT.products.filter(p => !p.hidden);   // admin paneldan yashirilganlar ko'rinmaydi
   const byId = Object.fromEntries(CAT.products.map(p => [p.id, p]));
   const flvById = Object.fromEntries(CAT.flavours.map(f => [f.id, f]));
   const html = document.documentElement;
