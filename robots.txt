@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /pay.html
+Disallow: /admin.html
 Sitemap: https://maisonoydin.pages.dev/sitemap.xml
