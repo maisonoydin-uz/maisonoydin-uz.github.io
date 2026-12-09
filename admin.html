@@ -507,7 +507,7 @@ details.more .in{padding:0 14px 6px}
       $("#olist").innerHTML = d.orders.length ? d.orders.map(o => `<div class="o">
         <div class="o__id">№${esc(o.id)}</div><div class="o__sum">${sum(o.total)}</div>
         <div class="o__items">${o.items.map(([n, q]) => `${esc(n)} × ${q}`).join(" · ")}</div>
-        <div class="o__meta"><span class="st st--${esc(o.status)}">${ST[o.status] || esc(o.status)}</span><span>${PAY[o.pay] || esc(o.pay)}</span><span>${o.mode === "pickup" ? "🏪 Olib ketish" : "🚗 Yetkazish"}</span><span>${esc(o.upd.slice(5).replace("-", ".").replace(" ", " · "))}</span></div></div>`).join("")
+        <div class="o__meta"><span class="st st--${esc(o.status)}">${ST[o.status] || esc(o.status)}</span><span>${PAY[o.pay] || esc(o.pay)}</span><span>${o.mode === "pickup" ? "🏪 Olib ketish" : "🚗 Yetkazish"}</span><span>${esc(o.upd.slice(8, 10) + "." + o.upd.slice(5, 7) + " · " + o.upd.slice(11, 16))}</span></div></div>`).join("")
         : '<div class="empty">Hozircha buyurtma yo\'q</div>';
     } catch (e) { $("#olist").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   }
